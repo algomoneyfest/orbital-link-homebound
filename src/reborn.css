@@ -1,0 +1,146 @@
+/* Rescue Frontier: readable layers, not panels piled over the action. */
+:root { --mint:#93ffe0; --gold:#ffd08a; --line:#9ddbc42e; }
+.reborn-menu { overflow:auto; display:flex; flex-direction:column; background:linear-gradient(90deg,#04121cd9 0%,#04121c70 40%,transparent 75%),url('../assets/rescue-frontier-key-art-v1.webp') 68% center/cover; }
+.reborn-menu .menu-content { position:relative; left:auto; top:auto; width:min(540px,88%); margin:42px 6% 25px; }
+.reborn-menu .menu-foot { position:relative; left:auto; right:auto; bottom:auto; margin:auto 6% 22px; }
+.reborn-menu .studio { margin-bottom:15px; letter-spacing:.23em; font-size:11px; }
+.reborn-menu .title-orbital { font-size:clamp(34px,4.2vw,62px); }
+.reborn-menu .title-homebound { font-size:clamp(25px,3.1vw,44px); margin:3px 0 0; }
+.edition { color:var(--gold); letter-spacing:.26em; font-size:12px; margin:8px 0 14px; font-weight:700; }
+.reborn-menu .menu-copy { font-size:16px; line-height:1.5; }
+.crew-form { display:flex; gap:12px; margin:14px 0 0; }
+.crew-setup { display:grid; grid-template-columns:1fr 1fr; flex:1; min-width:0; gap:8px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#061727d9; }
+.crew-setup label { display:grid; gap:6px; font-size:14px; color:var(--mint); min-width:0; }
+.crew-setup input,.crew-setup select { min-width:0; width:100%; font:inherit; font-size:15px; color:white; border:1px solid #9deac052; border-radius:7px; min-height:44px; background:#122e3d; padding:8px; }
+.crew-setup input:focus,.crew-setup select:focus { outline:2px solid var(--gold); outline-offset:2px; }
+.crew-setup p { grid-column:1/-1; font-size:14px; line-height:1.5; color:#bfdbd9; margin:0; }
+.coop .crew-setup { grid-template-columns:1fr; }
+.mode-explanation { font-size:13px; line-height:1.5; color:#cce4df; margin-top:10px; max-width:510px; }
+.crew-rank { font-size:12px; color:var(--gold); letter-spacing:.08em; margin:12px 0 0; }
+.reborn-menu .mode-choice { margin-top:14px; }
+.reborn-menu .launch { margin-top:14px; }
+.map-dialog { max-width:850px; max-height:90dvh; overflow:auto; }
+.mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0; }
+.mission-grid button { display:flex; gap:14px; align-items:center; text-align:left; min-height:94px; border-radius:12px; background:#153546; }
+.mission-grid button:disabled { opacity:.42; }
+.mission-grid strong { display:block; font-size:16px; }
+.mission-grid small { display:block; color:#bdd7d7; font-size:12px; font-weight:400; margin:5px 0; }
+.mission-grid em { display:block; color:var(--gold); font-size:12px; font-style:normal; }
+.mission-number { color:var(--mint); font-size:26px; font-weight:300; }
+.map-help,.dialog .mix-help { font-size:13px; line-height:1.5; color:#b2ccc9; }
+.completion-badge { color:var(--gold)!important; font-size:13px!important; letter-spacing:.16em; }
+.medal-row { font-size:42px!important; letter-spacing:.12em; color:var(--gold)!important; }
+.dialog .ending-help { font-size:14px; padding:12px; border:1px solid var(--line); border-radius:10px; }
+.dialog { max-height:92dvh; overflow:auto; }
+.dialog .actions { position:sticky; bottom:-1px; background:#112b38; box-shadow:0 -10px 14px #112b38; padding-top:12px; z-index:1; }
+.studio-about-dialog { max-width:650px; padding-bottom:0; }
+.studio-about-dialog .actions { bottom:0; margin-bottom:0; padding-bottom:24px; }
+.studio-contact { clear:both; display:flex; flex-wrap:wrap; gap:10px 20px; margin:16px 0; }
+.studio-contact a { color:var(--mint); text-underline-offset:4px; overflow-wrap:anywhere; }
+.studio-donations { margin-top:24px; border-top:1px solid var(--line); padding-top:18px; }
+.studio-donations h3 { font-size:22px; margin:0 0 10px; color:var(--mint); }
+.studio-donations .donation-intro,.studio-donations .donation-network,.studio-donations .donation-mint-help { font-size:14px; line-height:1.5; }
+.donation-list { list-style:none; padding:0; margin:16px 0; display:grid; gap:10px; }
+.donation-card { min-width:0; padding:14px; border:1px solid var(--line); border-radius:12px; background:#061727b0; }
+.donation-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; }
+.donation-card h4 { margin:0; font-size:15px; line-height:1.5; color:#eef9fa; }
+.donation-address { display:block; user-select:text; overflow-wrap:anywhere; white-space:normal; margin-top:10px; padding:10px; border-radius:7px; background:#051520; color:var(--mint); font-size:14px; line-height:1.6; }
+.ad-break-notice { padding:12px; border:1px solid var(--line); border-radius:10px; color:var(--gold)!important; }
+.donation-card .donation-copy { min-height:44px; padding:8px 12px; font-size:13px; }
+.amft-support .donation-copy { margin-top:10px; }
+.studio-donations .donation-mint-label { margin:10px 0 0; font-size:13px; color:var(--gold); }
+.donation-copy-status { margin:12px 0 0; font-size:14px!important; color:var(--gold)!important; }
+.donation-copy-status:empty { display:none; }
+/* The computer footer fills the scrollport edge, not just the padded content
+   box: otherwise later wiki entries peek out below the fixed Back button. */
+.computer-dialog { padding-bottom:0; }
+.computer-dialog .actions { bottom:0; padding-bottom:24px; margin-bottom:0; }
+.settings-toggles .volume-setting input[type=range] { width:48%; }
+@media(max-height:600px) and (min-width:700px) {
+  .reborn-menu .menu-content { margin-top:20px; width:55%; }
+  .reborn-menu .title-orbital { font-size:36px; }
+  .reborn-menu .title-homebound { font-size:25px; }
+  .reborn-menu .menu-copy { display:none; }
+  .crew-setup { padding:9px 11px; }
+  .crew-setup p { display:none; }
+  .coop .crew-setup { grid-template-columns:1fr; }
+  .reborn-menu .crew-form { gap:8px; }
+  .mode-explanation { font-size:12px; }
+}
+@media(max-width:600px) {
+  .reborn-menu .menu-content { width:88%; margin:32px 6% 20px; }
+  .crew-form { gap:8px; flex-direction:column; }
+  .crew-setup,.coop .crew-setup { padding:10px; grid-template-columns:1fr; }
+  .mission-grid { grid-template-columns:1fr; }
+  .settings-toggles .volume-setting { flex-wrap:wrap; }
+  .settings-toggles .volume-setting input[type=range] { width:100%; }
+}
+.portrait.sera { background-image: url('../assets/sera-captain-v3.webp'); background-position: center 24%; background-size: cover; }
+[hidden] { display:none!important; }
+#crew-coordination { color:var(--gold); font-size:12px; margin:7px 0 0; line-height:1.4; }
+.exterior-help { border-left:3px solid var(--gold); padding:10px 14px; background:#ffd08a0a; font-size:15px!important; }
+.helmet-look-hint { display:none!important; color:var(--gold); }
+.first-person .helmet-look-hint { display:inline-flex!important; }
+.crew-equipment { border:1px solid var(--line); border-radius:12px; padding:14px; margin:15px 0; }
+.crew-equipment summary { cursor:pointer; color:var(--gold); min-height:32px; }
+/* Hide only the world cursor, never the clickable HUD or paused/menu UI. */
+body.first-person[data-screen="playing"] #world,
+body.first-person[data-screen="helm"] #world { cursor:none; }
+body:not([data-screen="playing"]) .crosshair,
+.crosshair[hidden] { display:none!important; }
+.helm-scan-progress { height:6px; background:#ffffff20; border-radius:5px; overflow:hidden; margin-top:8px; }
+.helm-scan-progress[hidden] { display:none; }
+.helm-scan-progress span { display:block; height:100%; background:var(--mint); }
+.helm-beacon-prompt { position:absolute; transform:translate(-50%,-50%); width:max-content; max-width:min(290px,calc(100vw - 16px)); padding:9px 12px; border:1px solid var(--gold); border-radius:10px; background:#071d30f2; color:#f1fffb; font-size:13px; line-height:1.4; text-align:center; pointer-events:none; z-index:2; box-shadow:0 3px 14px #0009; }
+.helm-beacon-prompt strong { display:block; color:var(--gold); }
+.helm-beacon-action { display:block; margin-top:3px; }
+.helm-beacon-action kbd { display:inline-block; padding:1px 5px; border:1px solid var(--mint); border-radius:4px; font-family:inherit; font-weight:700; color:var(--mint); }
+.helm-beacon-prompt .helm-scan-progress { height:5px; margin-top:6px; }
+.helm-scan-link { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+.helm-scan-link line { stroke:var(--gold); stroke-width:1.5; opacity:.8; }
+.helm-scan-link circle { fill:var(--gold); stroke:#071d30; stroke-width:2; }
+.helm-beacon-prompt[hidden],.helm-scan-link[hidden] { display:none; }
+@media(max-height:510px) and (orientation:landscape) { .helm-beacon-prompt { max-width:220px; padding:6px 9px; font-size:12px; } }
+.crew-equipment p,.crew-equipment label>span { font-size:13px; line-height:1.55; color:#c5ddd8; }
+.crew-equipment label { display:grid; grid-template-columns:1fr; gap:8px; margin:14px 0; }
+.crew-equipment select { width:100%; font:inherit; font-size:15px; min-height:44px; padding:8px; color:white; background:#102e3f; border:1px solid #97d8c566; border-radius:7px; }
+.spacewalk-art:before { background-image:url('../assets/spacewalk-story-v1.webp'); }
+.courier-art:before { background-image:url('../assets/courier-story-v1.webp'); }
+.crane-art:before { background-image:url('../assets/crane-story-v2.webp'); }
+.illustrated-scene:before { background-image:var(--story-image); }
+.homecoming.illustrated-scene { background-image:none!important; }
+.keepsake-album article { border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; }
+.keepsake-album h3 { color:var(--gold); font-size:20px; margin:8px 0; }
+.keepsake-album small { color:var(--mint); }
+.keepsake-album article p { font-size:15px; line-height:1.7; }
+
+/* The ORI computer and view selector must never push Pause off a phone. */
+@media(max-width:600px) {
+  .topbar { display:grid; grid-template-columns:minmax(0,1fr) 138px; gap:8px; }
+  .topbar .quest { min-width:0; width:auto; max-width:none; }
+  .topbar .top-actions { display:grid; grid-template-columns:1fr 44px; gap:6px; width:138px; min-width:0; }
+  .top-actions #ship-computer { grid-column:1; grid-row:1; }
+  .top-actions #pause { grid-column:2; grid-row:1; min-height:44px; padding:8px; }
+  .top-actions #camera { grid-column:1/-1; grid-row:2; min-width:0; max-width:138px; min-height:44px; justify-content:center; padding:6px; }
+  .top-actions #camera span { display:inline; white-space:normal; }
+  .touch-actions [data-touch=reload] { grid-column:1/-1; grid-row:4; min-height:44px; height:auto; padding:8px; overflow-wrap:normal; }
+  .ammo-status { overflow-wrap:normal; }
+}
+@media(max-height:540px) and (min-width:700px) {
+  /* Keep the ammo card beside, not above, the movement stick. A longer
+     translated quest can otherwise push its bottom into the stick hit area. */
+  .first-person.touch-device.ammo-mission:not(.coop) .crew-hud { top:calc(var(--quest-bottom,90px) + 8px); bottom:auto; left:144px; }
+  .first-person.touch-device.ammo-mission:not(.coop) .crew-card { width:154px; }
+  .touch-actions [data-touch=reload] { grid-column:1/-1; grid-row:4; min-height:44px; height:44px; padding:5px; overflow-wrap:normal; }
+  .coop.touch-device.ammo-mission .crew-hud { top:calc(var(--quest-bottom,82px) + 8px); bottom:auto; }
+  .coop.touch-device.ammo-mission .crew-card { position:absolute; top:0; width:118px; padding:7px; }
+  .coop.touch-device.ammo-mission .crew-card:first-child { left:0; }
+  .coop.touch-device.ammo-mission .crew-card:last-child { right:152px; }
+  .coop.touch-device.ammo-mission .crew-stats { font-size:10px; gap:3px; }
+  .coop.touch-device.ammo-mission .weapon-button { font-size:11px; line-height:1.3; }
+  .coop.touch-device.ammo-mission .ammo-status { font-size:10px; line-height:1.3; }
+}
+@media(max-height:379px) and (min-width:700px) {
+  .first-person.touch-device.ammo-mission:not(.coop) .quest .eyebrow { display:none; }
+  .first-person.touch-device.ammo-mission:not(.coop) .crew-card { padding:5px 8px; }
+}

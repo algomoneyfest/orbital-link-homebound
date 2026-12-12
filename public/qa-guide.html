@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Guía privada para probar la candidata de Orbital Link: Rescue Frontier.">
+  <title>Orbital Link · Guía de prueba</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#081c29;color:#edfff8;font:17px/1.65 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px max(20px,env(safe-area-inset-left)) 56px}a{color:#90f1dc;text-underline-offset:4px}h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:12px 0}h2{font-size:24px;line-height:1.25;color:#ffce8c}p{margin:12px 0}li+li{margin-top:9px}header{padding-bottom:22px;border-bottom:1px solid #42606c}.studio{font-size:14px;letter-spacing:.12em}.status{color:#bed6df;font-size:15px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1px solid #8bf0db;border-radius:12px;text-decoration:none}.links a:first-child{background:#8bf0db;color:#082833;font-weight:750}.warning{padding:16px 20px;background:#26333a;border-left:4px solid #ffce8c;border-radius:4px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}article,section.panel{background:#112f3e;border:1px solid #3f616f;border-radius:16px;padding:22px}article h2,section.panel h2{margin-top:0}section.panel{margin-top:18px}.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;padding-left:25px}.route li{padding-left:5px;margin:0}.route strong{display:block;color:#fff}.route span{font-size:16px;color:#bfd8df}.small{font-size:15px;color:#bfd8df}:focus-visible{outline:3px solid #ffce8c;outline-offset:4px}@media(max-width:650px){.grid,.route{grid-template-columns:1fr}.links a{flex:1 1 220px}article,section.panel{padding:18px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body><main>
+  <header>
+    <p class="studio">ALGOMONEYFEST STUDIOS · PRUEBA PRIVADA</p>
+    <h1>Tu próximo rescate</h1>
+    <p>Una guía corta para probar <strong>Rescue Frontier</strong>, sin instalar nada.</p>
+    <p class="status" id="release" role="status">Candidata para QA humano · no aprobada para publicación final.</p>
+    <nav class="links" aria-label="Prueba del juego"><a href="./">Jugar la candidata →</a><a href="./voice-samples.html">Escuchar las voces</a></nav>
+  </header>
+  <p class="warning"><strong>Ahora hay 22 capítulos:</strong> el rescate original continúa con el viaje a Aurora. Las pruebas automáticas recorren la campaña completa; los once capítulos nuevos también se completaron en navegador, combinando 1 y 2 jugadores. La interfaz se revisó en seis idiomas y tamaños de PC/móvil. Falta tu valoración de claridad, diversión, duración y voces, más Android/iOS y multitáctil reales. La simulación no sustituye esas pruebas ni la aprobación de CrazyGames.</p>
+  <div class="grid">
+    <article><h2>Nuevo: transiciones y voces</h2><p>Las escenas entran y salen con una transición breve. Las ilustraciones y cámaras se mueven suavemente según el momento: exploración, viaje, tensión o regreso. En móvil el movimiento es más discreto; se respeta la preferencia del sistema de reducir animaciones.</p><ol>
+      <li>Escucha una frase completa: <strong>Continuar</strong> debe habilitarse al terminar, pero la historia nunca avanza sola. <strong>Saltar esta frase</strong> sigue disponible.</li>
+      <li>Prueba <strong>Repetir voz</strong> y luego continúa. La siguiente grabación se prepara por anticipado; se conserva una pequeña reserva, no se descarga toda la campaña.</li>
+      <li>Vuelve al menú durante una cinemática y continúa: debe retomar la misma frase. Un doble clic no debe saltar dos diálogos.</li>
+    </ol><p class="small">Probado con voces a volumen cero, seis idiomas de interfaz y tamaños de escritorio/móvil. Los tiempos de carga de internet dependen de la conexión. No se regeneraron voces ni se añadieron videos pesados.</p></article>
+    <article><h2>Nuevo: ratón y puente</h2><ol>
+      <li><a href="./?qaBridge=1">Empezar la prueba en el primer puente</a>: capítulo 12, «Un nuevo horizonte». Guarda una copia de la partida actual; el menú ofrece <strong>Recuperar partida anterior</strong>. Este acceso solo existe en la versión privada, no en el paquete de CrazyGames.</li>
+      <li>En primera persona, prueba vueltas completas a ambos lados. <strong>Ratón · 360°</strong> solicita captura continua; <strong>Esc</strong> libera el cursor y pausa. Si el navegador no permite capturarlo, deja el cursor en un borde lateral de la escena para seguir girando. En móvil puedes levantar el dedo y deslizar otra vez.</li>
+      <li>En los capítulos 12 y 19, interactúa con la silla o abre <strong>Consola del capitán</strong> cuando estés cerca. Cada orden muestra su resultado y explica los requisitos que faltan.</li>
+      <li><strong>Tomar el timón</strong> abre vuelo libre opcional: tres balizas, primera/tercera persona, pausa y regreso al puente. No adelanta ni borra la misión. En dos jugadores, el primero pilota y el segundo puede escanear.</li>
+      <li><strong>Tripulación · conversaciones</strong> ofrece preguntas concretas a Sera, ORI, Rui y Pip. La <strong>Biblioteca ORI · solo consulta</strong> queda separada de las órdenes y los diálogos. Las nuevas conversaciones son de texto; las voces de las cinemáticas anteriores se conservan.</li>
+    </ol><p class="small">Esta revisión se probó en navegador de escritorio y tamaños móviles. La captura nativa del ratón no se activó en el navegador integrado de QA: allí se verificó el giro continuo por bordes; la ruta de captura tiene pruebas automatizadas. Sigue pendiente comprobarla en Chrome/Edge y probar Android/iOS físicos.</p></article>
+    <article><h2>Empieza aquí</h2><ol>
+      <li>Elige español o inglés y escribe tu nombre en la pantalla inicial.</li>
+      <li>Prueba primero con <strong>1 jugador</strong>. Tú puedes moverte, disparar, proteger y rescatar. Si ya hay una partida, usa <strong>Nuevo rescate</strong> y confirma para empezar de cero; no borres los datos del navegador.</li>
+      <li>Enciende el puente en la consola iluminada: ORI y la capitana Sera se presentan. Escucha y pulsa Continuar cuando quieras. La acción no debe empezar sola durante una frase.</li>
+      <li>Sigue las luces doradas del suelo. <strong>¿Cómo?</strong> explica la tarea y detiene la acción mientras lees.</li>
+      <li>Pausa, vuelve al menú y continúa. Luego prueba cerrar y reabrir la pestaña.</li>
+    </ol></article>
+    <article><h2>Dos personas a la vez</h2><p>El modo es <strong>cooperativo local simultáneo</strong>: ambos comparten la misma computadora o pantalla. No es multijugador por internet.</p><p>Cada jugador tiene nombre, controles y habilidades propios. Las consolas dobles necesitan coordinación; jugando solo, ORI ayuda.</p><p>En móvil, usa orientación horizontal para 2 jugadores. Los controles deben mostrar acciones táctiles, no teclas de PC. La prueba en teléfonos físicos sigue pendiente.</p></article>
+  </div>
+  <section class="panel"><h2>El recorrido, sin perderte</h2><p>No hay que esperar un temporizador después de cumplir una tarea. Al salir, revisa el resultado, escucha al equipo y elige continuar.</p><ol class="route">
+    <li><strong>Una llamada de auxilio</strong><span>Conoce a ORI y Sera; rescata a la tripulación.</span></li>
+    <li><strong>Una entrega muy importante</strong><span>Despierta a Pip y acompáñalo con la llave.</span></li>
+    <li><strong>Te encontramos, capitana</strong><span>Recorre la nave y sigue las consolas numeradas.</span></li>
+    <li><strong>Un respiro entre las estrellas</strong><span>Propulsores, frenada y rescate exterior. Sin robots.</span></li>
+    <li><strong>Que el jardín siga creciendo</strong><span>Ayuda a Luz, arregla las fugas y salva las semillas.</span></li>
+    <li><strong>El expreso del jardín</strong><span>Conduce por los puntos de paso. En 2P, pasen juntos.</span></li>
+    <li><strong>Una tormenta de repuestos</strong><span>Usa la torreta y busca la ruta de navegación.</span></li>
+    <li><strong>El gigante necesita ayuda</strong><span>Reinicia a Atlas para que repare el motor.</span></li>
+    <li><strong>La gran idea de Pip</strong><span>Mueve las grúas y une cada pieza con su número.</span></li>
+    <li><strong>Nadie se queda atrás</strong><span>Busca a Ada y protege al transporte al partir.</span></li>
+    <li><strong>Volvamos a casa</strong><span>Libera el despegue y reúne al equipo para el viaje.</span></li>
+    <li><strong>Un nuevo horizonte</strong><span>Recorre el puente del Gorrión. Consulta a ORI, contacta a Aurora con Sera y pide el rumbo a Rui.</span></li>
+    <li><strong>La chispa que faltaba</strong><span>Lleva la batería al enchufe azul y repara el conducto. Sin reloj.</span></li>
+    <li><strong>Una voz en la niebla</strong><span>Pilota la nave y escanea dos balizas doradas. Una señal revela al gigante Noctiluca.</span></li>
+    <li><strong>Visitas inesperadas</strong><span>Detén a los piratas rojos, rescata a dos pasajeros y sella la esclusa. Recarga a cubierto.</span></li>
+    <li><strong>El gigante dormido</strong><span>Escanea ambos puntos de atraque y acércate a la entrada verde. No hace falta disparar.</span></li>
+    <li><strong>Una luz para todos</strong><span>Recorre Noctiluca y repara tres conductos. Cada reparación vuelve a encender parte de la nave.</span></li>
+    <li><strong>La carga que vive</strong><span>Protege las semillas, ayuda a los dos cuidadores y cierra la bodega. ORI ayuda durante la recarga.</span></li>
+    <li><strong>Tu nuevo mando</strong><span>Vuelve al puente, conoce los sistemas de la nave grande y prepara el despegue.</span></li>
+    <li><strong>Responde a la llamada</strong><span>Usa la nave más potente, protege el transporte y contacta a la escolta.</span></li>
+    <li><strong>Tres estrellas y un hogar</strong><span>Elige explorar Luma, Prisma o Vela. Reúne tres lecturas para encontrar el camino a Aurora.</span></li>
+    <li><strong>La última travesía</strong><span>Rompe el bloqueo, atraca en Aurora y recibe el premio con toda la tripulación.</span></li>
+  </ol><p class="small">Los recuerdos del álbum y accesorios son opcionales. No bloquean el final ni cuestan dinero real. La campaña termina de forma explícita; el mapa permite volver a jugar capítulos.</p></section>
+  <div class="grid">
+    <article><h2>Música y voces</h2><p>En Opciones, regula música, efectos, voces y volumen general por separado. Todo debe aceptar cero. La música debe bajar mientras alguien habla.</p><p>Escucha a Sera en español e inglés: ¿su voz se reconoce como femenina y suena natural? ORI debería distinguirse de ella; Atlas tiene una voz más grave y robótica.</p><p>En la página de voces puedes elegir <strong>Todas las escenas</strong> o <strong>Alertas para escuchar</strong>. Que no haya alertas automáticas no significa que la actuación esté aprobada.</p><p>Al ocultar la pestaña no debe seguir sonando. Al volver no debe haber dos frases a la vez.</p></article>
+    <article><h2>Interrupciones y controles</h2><ul>
+      <li>En los dos puentes y durante la exploración individual, comienza en primera persona y alterna a tercera con el botón de cámara. En PC usa V o cambia esa tecla en Opciones. En móvil se muestra el icono y la vista, no una letra.</li>
+      <li>Remapea las teclas de arma, cámara y recarga. Las ayudas deben mostrar las nuevas. En abordajes: clic izquierdo dispara y derecho recarga para el jugador 1.</li>
+      <li>En 2 jugadores, el de la izquierda usa WASD y el de la derecha las flechas. Todo se puede remapear. En vuelo, el piloto mueve la nave y el ingeniero apunta la torreta; ambos comparten el casco y la vista exterior.</li>
+      <li>Abre la computadora de ORI para consultar el objetivo, la tripulación y los sistemas. El tiempo debe detenerse mientras lees. Entre misiones puedes volver al puente de conversación antes de continuar.</li>
+      <li>Si una carga tarda y vuelves al menú, no debe llevarte a una misión por su cuenta.</li>
+      <li>Si sales a otra pestaña durante la carga, el rescate debe quedar pausado.</li>
+      <li>En la evacuación, el transporte espera protegido en el muelle, pero necesita ayuda cuando parte.</li>
+      <li>Comprueba que los carteles no tapen la mira, los objetivos ni los botones.</li>
+    </ul></article>
+  </div>
+  <section class="panel"><h2>Qué devolverme</h2><p>Anota <strong>capítulo, 1P/2P, dispositivo, idioma y qué esperabas que ocurriera</strong>. Una captura ayuda si algo se superpone. Para voces, añade la frase exacta.</p><p>También importa: ¿entendiste qué hacer?, ¿qué actividad repetirías?, ¿cuál quitarías? La duración útil se mide junto con diversión y comprensión, no dejando misiones vacías para sumar minutos.</p><p class="small">El progreso queda en ese navegador y dispositivo; no se sincroniza entre tu PC y tu móvil. “Nuevo rescate” pide confirmar antes de empezar desde cero. Este sitio privado conserva la publicación anterior por separado.</p></section>
+  <p class="small">Algomoneyfest Studios · Let’s Manifest!</p>
+</main>
+<script type="module">
+  try {
+    const response = await fetch('./release.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('Release unavailable');
+    const release = await response.json();
+    document.querySelector('#release').textContent = 'v' + release.version + ' · ' + release.chapters + ' capítulos · lista para QA humano, no aprobada para publicación final.';
+  } catch { /* The complete guide remains usable without the optional version label. */ }
+</script>
+</body></html>

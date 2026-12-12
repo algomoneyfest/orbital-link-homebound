@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homebound · Voice samples</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081c29;color:#ecfff8;font:17px/1.55 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:36px 20px}h1{line-height:1.15;font-size:clamp(28px,6vw,46px)}p{color:#c6d8dd}select,a,button{font:inherit;color:inherit}select,button{padding:12px;background:#173747;border:1px solid #73adad;border-radius:10px;min-height:48px;max-width:100%}article{padding:22px;margin:18px 0;background:#122e3d;border:1px solid #3c6670;border-radius:18px}h2{margin:0;color:#ffd091;font-size:24px}audio{display:block;width:100%;margin-top:18px;min-height:54px}.note{font-size:14px}.error{color:#ffbdac}a{display:inline-block;min-height:44px;padding:9px 0}label{display:block;margin-bottom:8px}.listening-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}.listening-controls input{min-height:44px;max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffc978;outline-offset:4px}
+</style>
+<main>
+<p>ALGOMONEYFEST STUDIOS · ORBITAL LINK HOMEBOUND</p>
+<h1>Voces del equipo / Crew voices</h1>
+<p>Escucha una muestra de cada personaje o revisa todas las escenas del idioma elegido. El audio solo comienza al pulsar reproducir.<br>Listen to the crew or browse every scene in your selected language. Audio starts only when you press play.</p>
+<label for="language">Idioma / Language</label>
+<select id="language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português (Brasil)</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+<label for="sample-group" style="margin-top:18px">Muestras / Samples</label>
+<select id="sample-group"><option value="crew">Presentación del equipo / Meet the crew</option><option value="retakes">Escenas revisadas / Revised scenes</option><option value="journeys">Exploración, conducción y grúas / New journeys</option><option value="review">Alertas para escuchar / Listening review flags</option><option value="all">Todas las escenas / Every scene</option></select>
+<div class="listening-controls"><label for="voice-volume">Volumen / Volume <output id="voice-volume-value">65%</output><br><input id="voice-volume" type="range" min="0" max="100" step="5" value="65"></label><button id="stop">Detener audios / Stop audio</button></div>
+<p id="sample-status" role="status">Cargando / Loading…</p>
+<section id="samples" aria-label="Grabaciones / Recordings"></section>
+<p class="note">Voces sintéticas generadas para el juego. Las pruebas automáticas no sustituyen una valoración de actuación y pronunciación.<br>Synthetic game dialogue. Automated checks do not replace a listener’s review of acting and pronunciation.</p>
+<a href="./">← Volver al juego / Back to the game</a>
+<br><a href="./qa-guide.html">Guía de prueba / Playtest guide</a>
+</main>
+<script type="module">
+import { sampleEntries, loadVoiceSamples } from './voice-sample-data.js';
+const language = document.querySelector('#language'), samples = document.querySelector('#samples'), sampleGroup = document.querySelector('#sample-group'), volume = document.querySelector('#voice-volume');
+let manifest, review;
+const stopAll = () => { for (const audio of samples.querySelectorAll('audio')) audio.pause(); };
+function render() {
+  stopAll();
+  samples.replaceChildren();
+  const entries = sampleEntries(manifest, { locale: language.value, group: sampleGroup.value, review });
+  document.querySelector('#sample-status').textContent = entries.length ? entries.length + ' grabaciones / recordings · escucha pendiente / listening pending' : 'Sin alertas automáticas vigentes en este idioma. Esto no aprueba la actuación. / No current automatic flags in this language. Acting is not approved.';
+  for (const { name, id, clip, review: clipReview } of entries) {
+    const card = document.createElement('article'), heading = document.createElement('h2'), text = document.createElement('p'), audio = document.createElement('audio');
+    heading.textContent = name;
+    if (!clip || !/^[a-z0-9][a-z0-9._-]*\.mp3$/i.test(clip.file)) { text.textContent = 'Toma en preparación. / Recording in preparation.'; card.append(heading, text); samples.append(card); continue; }
+    text.textContent = clip.text; text.lang = language.value === 'pt' ? 'pt-BR' : language.value;
+    audio.controls = true; audio.preload = 'none'; audio.src = `assets/voices/${clip.file}`; audio.setAttribute('aria-label', name);
+    audio.volume = Number(volume.value) / 100;
+    audio.onplay = () => { if (document.hidden || !document.hasFocus()) { audio.pause(); return; } for (const other of samples.querySelectorAll('audio')) if (other !== audio) other.pause(); };
+    const note = document.createElement('p'); note.className = 'note';
+    const flags = { 'Unusual speech pace': 'Ritmo para revisar / Check pace', 'Long internal pause': 'Pausa larga / Long pause', 'Possible missing, changed or misrecognized words': 'Dicción o reconocimiento para revisar / Check diction or recognition' };
+    note.textContent = id + ' · ' + (!clipReview ? 'Análisis automático pendiente / Automatic analysis pending' : clipReview.status === 'automatic-checks-pass' ? 'Sin alertas automáticas; escucha pendiente / No automatic flags; listening pending' : (clipReview.flags || []).map(flag => flags[flag] || flag).join(' · ') || 'Revisar / Review');
+    card.append(heading, text, note, audio); samples.append(card);
+  }
+}
+language.onchange = () => { if (manifest) render(); };
+sampleGroup.onchange = () => { if (manifest) render(); };
+document.querySelector('#stop').onclick = stopAll;
+volume.oninput = () => { document.querySelector('#voice-volume-value').textContent = volume.value + '%'; for (const audio of samples.querySelectorAll('audio')) audio.volume = Number(volume.value) / 100; };
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
+window.addEventListener('blur', stopAll); window.addEventListener('pagehide', stopAll);
+try {
+  ({ manifest, review } = await loadVoiceSamples());
+  render();
+} catch { samples.textContent = 'No se pudieron cargar las voces. Vuelve a intentarlo. / Could not load the voices. Please try again.'; samples.className = 'error'; document.querySelector('#sample-status').textContent = 'Error de carga / Loading error'; }
+</script>
+</html>

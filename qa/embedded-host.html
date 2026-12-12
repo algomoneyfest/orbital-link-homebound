@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homebound · Embedded viewport QA</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;padding:16px;background:#081820;color:#e4fff8;font:14px system-ui}form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}select,button{font:inherit;min-height:40px;padding:8px;background:#153c45;color:inherit;border:1px solid #71cbbb;border-radius:6px}p{margin:8px 0}iframe{display:block;border:0;background:#071522;max-width:none}#frame-box{width:max-content;border:2px solid #71cbbb}small{color:#b3cdc7}
+</style>
+<form id="viewport-form">
+  <strong>Embedded viewport QA</strong>
+  <label>Game size <select id="frame-size">
+    <option value="800x450">800 × 450 · mobile minimum</option>
+    <option value="844x390">844 × 390 · phone landscape</option>
+    <option value="821x462">821 × 462 · desktop minimum</option>
+    <option value="780x360">780 × 360 · short landscape</option>
+    <option value="390x844">390 × 844 · phone portrait</option>
+    <option value="1080x607">1080 × 607 · tablet</option>
+    <option value="1280x720">1280 × 720 · desktop</option>
+  </select></label>
+  <button type="submit">Apply size</button>
+  <output id="size-label">800 × 450</output>
+</form>
+<p><small>QA-only host. The real game runs unchanged inside this frame. These are CSS viewport dimensions, not physical-device or network emulation. Pause before changing size.</small></p>
+<div id="frame-box"><iframe id="game-frame" title="Homebound game" src="./" width="800" height="450" allow="autoplay; gamepad"></iframe></div>
+<script>
+  document.querySelector('#viewport-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const [width,height] = document.querySelector('#frame-size').value.split('x').map(Number);
+    const frame = document.querySelector('#game-frame'); frame.width = width; frame.height = height;
+    document.querySelector('#size-label').textContent = `${width} × ${height}`;
+  });
+</script>
+</html>

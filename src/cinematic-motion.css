@@ -1,0 +1,18 @@
+.cinematic[data-motion] .cinematic-card{border-top:1px solid color-mix(in srgb,var(--scene-accent),transparent 62%);padding-top:22px}
+.cinematic[data-motion] .cinematic-card h2{color:var(--scene-accent)}
+.cinematic[data-motion].illustrated-scene:before{animation:cinematic-pan 18s cubic-bezier(.2,.55,.3,1) both}
+.cinematic[data-motion=voyage].illustrated-scene:before{animation-name:cinematic-voyage}
+.cinematic[data-motion=home].illustrated-scene:before{animation-name:cinematic-home}
+.cinematic[data-motion] .scene-location>small:before{content:'';display:inline-block;width:36px;height:2px;margin:0 9px 4px 0;background:var(--scene-accent);transform-origin:left;animation:scene-signal 500ms ease-out both}
+@keyframes cinematic-pan{from{transform:scale(1.04) translateX(var(--scene-drift))}to{transform:scale(1.09) translateX(0)}}
+@keyframes cinematic-voyage{from{transform:scale(1.07) translate(var(--scene-drift),1%)}to{transform:scale(1.035) translate(0,0)}}
+@keyframes cinematic-home{from{transform:scale(1.035) translateY(1%)}to{transform:scale(1.09) translateY(-.6%)}}
+@keyframes scene-signal{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@media(max-width:600px) and (orientation:portrait){
+  .cinematic[data-motion] .cinematic-card{padding-top:14px}
+  .cinematic[data-motion].illustrated-scene:before{animation:cinematic-mobile 18s ease-out both}
+  @keyframes cinematic-mobile{from{transform:scale(1)}to{transform:scale(1.025)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic[data-motion].illustrated-scene:before,.cinematic[data-motion] .scene-location>small:before{animation:none!important;transform:none!important}
+}

@@ -1,0 +1,3 @@
+# Local release audits can be regenerated with tools/audit-release.mjs.
+*
+!.gitignore
