@@ -1,0 +1,12 @@
+node_modules/
+dist*/
+artifacts/*.log
+artifacts/*.tar
+artifacts/*.tar.gz
+artifacts/*.zip
+**/__pycache__/
+*.pyc
+.env*
+public/assets/voices/.production.lock
+public/assets/voices/*.pending.json
+artifacts/*.pending.json
